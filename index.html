@@ -97,6 +97,34 @@
       55%     { box-shadow: 0 6px 34px rgba(240,50,85,.7), 0 0 0 10px rgba(240,80,110,0); }
     }
     @keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+    .deal {
+      display:inline-flex; align-items:center; gap:7px; margin:0 0 10px;
+      padding:6px 13px; border-radius:999px;
+      border:1px solid rgba(240,80,110,.55); background:rgba(217,24,63,.16);
+      color:#ffc2cd; font-size:11px; font-weight:800; letter-spacing:1.3px;
+    }
+    button.deal { font-family:inherit; line-height:inherit; cursor:pointer; -webkit-appearance:none; appearance:none; transition:filter .16s, transform .16s; }
+    button.deal:hover { filter:brightness(1.15); }
+    button.deal:active { transform:scale(.98); }
+    button.deal:focus-visible { outline:3px solid #ffb3c1; outline-offset:3px; }
+    .deal i { width:7px; height:7px; border-radius:50%; background:#ff4d6d; box-shadow:0 0 8px #ff4d6d; animation: blink 1.4s ease-in-out infinite; }
+    @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:.3; } }
+    button.cta.trial-cta {
+      display:flex; align-items:center; justify-content:center; gap:10px;
+      background:rgba(217,24,63,.14); border:1.5px solid rgba(240,80,110,.7);
+      box-shadow:0 0 18px rgba(217,24,63,.2); padding:13px 12px; font-size:15px; font-weight:700; color:#ffd5dc;
+    }
+    button.cta.trial-cta:hover:not(:disabled) { background:rgba(217,24,63,.24); }
+    .pill { font-size:10px; font-weight:800; letter-spacing:1.2px; padding:4px 8px; border-radius:999px; background:#d9183f; color:#fff; }
+    button.cta.trial-cta + button.cta { margin-top:10px; }
+    .deal {
+      display:inline-flex; align-items:center; gap:7px; margin:0 0 10px;
+      padding:6px 13px; border-radius:999px;
+      border:1px solid rgba(240,80,110,.55); background:rgba(217,24,63,.16);
+      color:#ffc2cd; font-size:11px; font-weight:800; letter-spacing:1.3px;
+    }
+    .deal i { width:7px; height:7px; border-radius:50%; background:#ff4d6d; box-shadow:0 0 8px #ff4d6d; animation: blink 1.4s ease-in-out infinite; }
+    @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:.3; } }
     .sub { margin: 8px 0 0; color: #b8a0a8; font-size: 11px; }
     .divider { display:flex; align-items:center; gap:10px; color:#c9a0a8; font-size:10px; letter-spacing:1.4px; font-weight:700; margin:14px 0; justify-content:center; }
     .divider::before,.divider::after {content:""; height:1px; flex:1; background:linear-gradient(90deg, transparent, #8a2b3f);}
@@ -108,7 +136,7 @@
     button.cta.telegram-cta:hover:not(:disabled) { background:rgba(217,24,63,.14); filter:none; }
     .footer {display:flex;justify-content:center; align-items:center; gap:6px; margin:14px 0 0;color:#b8a0a8;font-size:11px;}
     .footer svg { width:12px;height:12px; flex:none; }
-    @media(prefers-reduced-motion:reduce) {.embers{display:none;} button.cta{transition:none; animation:none;} .arrow{animation:none;} }
+    @media(prefers-reduced-motion:reduce) {.deal i{animation:none;} .embers{display:none;} button.cta{transition:none; animation:none;} .arrow{animation:none;} }
   </style>
 </head>
 <body>
@@ -123,11 +151,14 @@
       <p class="tagline">Your Favourite Vamp Goth 🦇</p>
       <p class="welcome">Come closer… I don't bite (much) 🥀</p>
 
-      <!-- Main option: Fanvue (link unchanged). -->
+      <button class="deal" type="button" data-gate="aHR0cHM6Ly93d3cuZmFudnVlLmNvbS96b2Vnb3RoP2ZyZWVfdHJpYWw9NmExMTYwN2ItNGMzZi00NzEyLWEwZGQtODJjNTBiNjliZGY4" onclick="unlock(this)"><i aria-hidden="true"></i>FREE TRIAL · LIMITED TIME</button>
+
+      <!-- Main option: Fanvue. -->
       <button class="cta main-cta" type="button" data-gate="aHR0cHM6Ly93d3cuZmFudnVlLmNvbS96b2Vnb3RoL2Z2LTM=" onclick="unlock(this)">Chat with me 🖤 <span class="arrow" aria-hidden="true">→</span></button>
       <p class="sub">Exclusive content, private updates &amp; flirty chats 🖤</p>
 
       <div class="divider" aria-hidden="true">OR</div>
+
 
       <!-- Free Telegram community link -->
       <button id="telegram-button" class="cta telegram-cta" type="button" data-telegram-url="https://t.me/zoegoth" onclick="openTelegram(this)">Join my Telegram 🦇</button>
